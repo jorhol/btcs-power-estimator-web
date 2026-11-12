@@ -1,0 +1,36 @@
+> # ⚠️ WARNING: NOT OFFICIAL NORDIC SEMICONDUCTOR DATA
+>
+> The model, calibration and measurements here are **AI-generated or AI-based** and have **not been reviewed,
+> verified or endorsed by Nordic Semiconductor**.
+>
+> They were produced with AI assistance (Claude) from the public Online Power Profiler and PPK2 captures on one
+> nRF54L15 DK pair. Results are **rough estimates only and may be wrong**. Do not use them as specifications or for
+> design decisions without verifying against official Nordic documentation and your own measurements.
+
+# nRF54L15 Channel Sounding power estimator (unofficial)
+
+An interactive, single-file web page that estimates the average current of an nRF54L15 running Bluetooth Channel
+Sounding (CS), plus the measurements it was calibrated against.
+
+* **`index.html`** – the estimator. Open it in a browser (no server or network needed). Set the supply voltage, CS mode,
+  steps, channels, antenna paths, TX power, timings, ranging rate and ACL settings; it shows the predicted current
+  waveform, average current, power, energy per procedure, battery life and a breakdown. The measurements panel compares the
+  model with every measured point and overlays the measured PPK2 current trace for the selected point.
+* **`data/measurements.csv`** – all valid sweep results (440 rows, initiator and reflector) in one table.
+  See [`data/README.md`](data/README.md) for how it was measured, the column definitions and the caveats.
+
+## What it is based on
+
+* Phase currents and timings from the public Nordic Online Power Profiler (nRF54L15, DC/DC), TX currents per radio
+  step derived from the measurements.
+* Measurements on two nRF54L15 DKs with a Power Profiler Kit II (PPK2) in source-meter mode, 1.7–3.6 V, 2026-11-11/12, using
+  the SoftDevice Controller channel sounding in nRF Connect SDK v3.4.1.
+* A per-category calibration fitted to those measurements (average error about 4 % on the measured points; it
+  says nothing about other boards, firmware or environments).
+
+The measurement firmware and the scripts that produced the data are not part of this repository.
+
+## License
+
+Nordic 5-clause license (`LicenseRef-Nordic-5-Clause`), see [LICENSE](LICENSE): the software may only be used with a
+Nordic Semiconductor ASA integrated circuit.
