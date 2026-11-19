@@ -7,24 +7,24 @@
 
 # Measurement data
 
-`measurements.csv` is the single table of all valid sweep runs: **440 rows, 12 datasets, 2 roles, 5 firmware builds**
-(418 rows are usable for calibration). It was merged from the per-sweep result files of the measurement runs, which are not part of this repository
-(neither are the raw PPK2 traces, see below).
+`measurements.csv` is the single table of all valid sweep runs: **1368 rows, 10 datasets, 2 roles, 5 firmware builds, 4 supply voltages**
+(1312 rows are usable for calibration). It was merged from the per-sweep result files of the measurement runs, which are not part of this repository
+(neither are the raw current traces, see below).
 
 ## How it was measured
 
 | | |
 |---|---|
-| Date | 2026-11-11 / 2026-11-12 |
+| Date | 2026-11-18 to 2026-11-19 (current sweeps); an earlier PPK2 data set (2026-11-11 / 12) is superseded and not included |
 | Software | nRF Connect SDK v3.4.1 (SoftDevice Controller channel sounding), measurement firmware not included |
-| Hardware | two nRF54L15 DKs, one connected to a Power Profiler Kit II (PPK2); the DK on the PPK2 is the device under test (DUT), the other one is the CS peer. Board placement and RF distance were not recorded. |
-| Supply | PPK2 in **source meter** mode, 3.0 V (1.7–3.6 V in 0.1 V steps for the `vdd` sweep), IDD→VIN, nRF→VOUT |
-| Point procedure | the DUT is power cycled through the PPK2 for every point (no debug session attached), both boards are configured over their shell, CS is started, UART and logging are switched off a few seconds later, and the current is captured after that |
+| Hardware | two nRF54L15 DKs, one with a Joulescope JS220 as series ammeter in its current-measurement header (P22); that DK is the device under test (DUT), the other one is the CS peer. The same DK is measured as initiator and as reflector (role set over the shell). A Saleae Logic Pro 8 captures the MPSL debug pins for the timing data. Board placement and RF distance were not recorded. |
+| Supply | the DK's nPM1300 sets VDD:nRF with `nrfutil device batch-execute` (SMP command): **1.8, 2.4, 3.0 and 3.3 V** for every configuration |
+| Point procedure | the DUT is power cycled (Joulescope input opened) for every point (no debug session attached), both boards are configured over their shell, CS is started, UART and logging are switched off a few seconds later, and the current is captured after that |
 | Capture | at least 8 s (or 5 procedure periods, whichever is longer) at 100 kHz; the column `avg_ua` is the mean current, `std_ua` the standard deviation of 1 s windows |
 | Baseline configuration | main mode 2, 3 mode-0 steps, 72 channels, 1 antenna path, AA-only RTT, 1M CS sync PHY, 2M procedure PHY, CS TX power 0 dBm, ACL connection interval 30 ms, one CS procedure every 10 connection events (3.33 Hz), subevent length 16 ms. Each sweep changes one factor around it. |
 
-The PPK2 was moved between the two DKs for the initiator and reflector runs. The current includes everything the DK's nRF54L15 draws
-through the PPK2 header, including the ACL connection that carries the CS results.
+The current includes everything the DK's nRF54L15 draws
+through the P22 header, including the ACL connection that carries the CS results.
 
 ## Firmware builds (column `variant`)
 
@@ -40,8 +40,8 @@ through the PPK2 header, including the ACL connection that carries the CS result
 | Column | Meaning |
 |---|---|
 | `id`, `dataset`, `sweep` | row id; the per-sweep folder it came from; which factor the sweep varies (`mode`, `rtt`, `phy`, `channels`, `steps`, `mode0`, `rate`, `conn`, `txpower`, `txfine`, `ant`, `chsel`, `de`, `vdd`) |
-| `variant`, `dut_role` | firmware build; role of the DUT on the PPK2 (`initiator` / `reflector`) |
-| `vdd_mv` | supply voltage from the PPK2 |
+| `variant`, `dut_role` | firmware build; role of the DUT (`initiator` / `reflector`) |
+| `vdd_mv`, `meter` | supply voltage set through the nPM1300; the current meter (`joulescope`) |
 | `valid`, `fail_cause` | 1 if the point was measured; otherwise 0 with the cause (CS did not start) |
 | `valid_for_calibration` | 1 if CS actually ran (at least 10 steps per procedure were logged). The initiator's −46 dBm points only logged 3 steps. |
 | `avg_ua`, `std_ua`, `peak_ua`, `capture_s` | mean current [µA], its standard deviation, the largest 100 kHz sample [µA], capture length [s] |
@@ -62,14 +62,13 @@ An empty cell means that the value was not logged for the run.
   transmitted at 0 dBm. Use `effective_cs_tx_dbm`, not `cs_tx_dbm`.
 * **Step count follows the setting.** The controller chooses the number of steps from the subevent length and the number of
   channels, so e.g. the `channels` and `steps` sweeps change `steps`, and the current follows `steps`.
-* **Failed points** (20 rows, `valid = 0`) were rejected by the controller or the firmware setup: sounding-sequence RTT
+* **Failed points** (56 rows, `valid = 0`) were rejected by the controller or the firmware setup: sounding-sequence RTT
   types, the 2M 2BT PHY, antenna configurations that need the 4-antenna build, and channel selection #3c (cause not investigated).
-* **Mixed vintage.** `refl_base` (reflector, 3.0 V) was measured with an earlier firmware build than the other datasets and
-  was not re-measured.
-* **Overlap.** `ini_tx8` is a subset of `ini_txfine`. The `de` points inside `ini_fix` are the cs_de on/off diagnostic.
-* **Single setup.** One DK pair, one PPK2, one day. No unit-to-unit, temperature, or RF-environment variation was
-  measured, and the PPK2's own measurement error is included.
-* **Raw traces are not published.** The 10 kHz PPK2 traces behind each row (about 100 MB) are not in this repository.
+* **Datasets.** `js_<ini|ref>_<variant>`: `base` (all sweeps except txfine/ant), `txfine` (`tx8` build), `ap4`, `tpm20`, `tpm40`.
+* **Timing.** Logic captures of the MPSL debug pins (3.0 V, all configurations except ap4) are embedded as the first CS subevent per point in `web/estimator.html`; the raw captures are not published.
+* **Single setup.** One DK pair, one Joulescope. No unit-to-unit, temperature, or RF-environment variation was
+  measured, and the Joulescope's own measurement error is included.
+* **Raw traces are not published.** The 10 kHz current traces behind each row are not in this repository.
   `index.html` embeds one ranging period of each trace for its overlay.
 
 ## Using the data
