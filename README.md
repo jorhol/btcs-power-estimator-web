@@ -27,7 +27,7 @@ Sounding (CS), plus the measurements it was calibrated against.
 * Measurements on two nRF54L15 DKs with a Joulescope JS220 as series ammeter (supply set through the DK's nPM1300), 1.8–3.3 V,
   2026-11-18/19, using the SoftDevice Controller channel sounding in nRF Connect SDK v3.4.1; radio timing from a Saleae Logic Pro 8
   on the MPSL debug pins (3.0 V).
-* A per-category calibration fitted to those measurements (average error about 2.2 % on the measured points; it
+* A per-category calibration fitted to those measurements (average error about 2.6 % on the measured points, 4.8 % without the calibration; it
   says nothing about other boards, firmware or environments).
 
 The measurement firmware and the scripts that produced the data are not part of this repository.
