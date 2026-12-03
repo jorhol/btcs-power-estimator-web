@@ -9,6 +9,9 @@
 
 # nRF54L15 Channel Sounding power estimator (unofficial)
 
+**Access:** `index.html` is encrypted and asks for a password, so the page is not shown to visitors who come across it by chance. The password only protects the page itself:
+the files in this repository (`data/measurements.csv`, the READMEs) remain readable, and a password check in the browser is not strong access control.
+
 An interactive, single-file web page that estimates the average current of an nRF54L15 running Bluetooth Channel
 Sounding (CS), plus the measurements it was calibrated against.
 
