@@ -17,10 +17,10 @@ Sounding (CS), plus the measurements it was calibrated against.
 
 * **`index.html`** – the estimator. Open it in a browser (no server or network needed). Set the supply voltage, CS mode,
   steps, channels, antenna paths, TX power, timings, ranging rate and ACL settings; it shows the predicted current
-  waveform, average current, power, energy per procedure, battery life and a breakdown. The measurements panel compares the
+  waveform, average current, power, energy per procedure and a breakdown. The measurements panel compares the
   model with every measured point and overlays the measured current trace for the selected point. A timing panel compares
   the modelled radio events (TX, RX, switching, ACL result transfer) with Logic-analyzer captures of the radio of both devices.
-* **`data/measurements.csv`** – all sweep results (1368 rows, 1312 valid; initiator and reflector; 1.8, 2.4, 3.0 and 3.3 V) in one table.
+* **`data/measurements.csv`** – all sweep results (2896 rows: 1504 used for the calibration, including 192 rows with the ACL connection on the 1M PHY, plus a separate 1280-row validation set with distance estimation off; initiator and reflector; 1.8, 2.4, 3.0 and 3.3 V) in one table.
   See [`data/README.md`](data/README.md) for how it was measured, the column definitions and the caveats.
 
 ## What it is based on
@@ -30,7 +30,7 @@ Sounding (CS), plus the measurements it was calibrated against.
 * Measurements on two nRF54L15 DKs with a Joulescope JS220 as series ammeter (supply set through the DK's nPM1300), 1.8–3.3 V,
   2026-11-18/19, using the SoftDevice Controller channel sounding in nRF Connect SDK v3.4.1; radio timing from a Saleae Logic Pro 8
   on the MPSL debug pins (3.0 V).
-* A per-category calibration fitted to those measurements (average error about 2.6 % on the measured points, 4.8 % without the calibration; it
+* A per-category calibration fitted to those measurements (average error about 2.5 % on the measured points with the Online Power Profiler currents, 2.4 % with the Joulescope-measured currents; 4.4 % and 3.9 % without the calibration; it
   says nothing about other boards, firmware or environments).
 
 The measurement firmware and the scripts that produced the data are not part of this repository.

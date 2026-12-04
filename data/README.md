@@ -7,8 +7,8 @@
 
 # Measurement data
 
-`measurements.csv` is the single table of all valid sweep runs: **1368 rows, 10 datasets, 2 roles, 5 firmware builds, 4 supply voltages**
-(1312 rows are usable for calibration). It was merged from the per-sweep result files of the measurement runs, which are not part of this repository
+`measurements.csv` is the single table of all valid sweep runs: **2896 rows, 22 datasets, 2 roles, 5 firmware builds, 4 supply voltages**
+(1504 rows are used for the calibration: the 1312 main rows and 192 rows with the ACL connection on the 1M PHY; the other valid rows, 1280, are a separate validation set, see below). It was merged from the per-sweep result files of the measurement runs, which are not part of this repository
 (neither are the raw current traces, see below).
 
 ## How it was measured
@@ -43,7 +43,7 @@ through the P22 header, including the ACL connection that carries the CS results
 | `variant`, `dut_role` | firmware build; role of the DUT (`initiator` / `reflector`) |
 | `vdd_mv`, `meter` | supply voltage set through the nPM1300; the current meter (`joulescope`) |
 | `valid`, `fail_cause` | 1 if the point was measured; otherwise 0 with the cause (CS did not start) |
-| `valid_for_calibration` | 1 if CS actually ran (at least 10 steps per procedure were logged). The initiator's −46 dBm points only logged 3 steps. |
+| `valid_for_calibration` | 1 if CS actually ran (at least 10 steps per procedure were logged) and the row is not part of the validation set. The initiator's −46 dBm points only logged 3 steps. |
 | `avg_ua`, `std_ua`, `peak_ua`, `capture_s` | mean current [µA], its standard deviation, the largest 100 kHz sample [µA], capture length [s] |
 | `mode` … `quiet_s`, `de`, `peer_ant` | the firmware settings of the point (set through the measurement firmware's shell, `btcs set <name> <value>`). `mode`: 1, 2, 3, 21 (main 2 + sub-mode 1), 23 (main 2 + sub-mode 3). `cs_tx_dbm`: the **requested** maximum CS TX power. `conn_int`: ACL interval in 1.25 ms units. `proc_int`: CS procedure interval in connection events. `de`: 1 = cs_de distance estimation on (default). `peer_ant`: preferred peer antenna mask. |
 | `effective_cs_tx_dbm` | CS TX power the radio really used: `min(cs_tx_dbm, 0)` on the builds capped at 0 dBm, `cs_tx_dbm` on `tx8` |
