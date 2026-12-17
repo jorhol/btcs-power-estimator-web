@@ -16,7 +16,7 @@ An interactive, single-file web page that estimates the average current of an nR
 Sounding (CS), plus the measurements it was calibrated against.
 
 * **`index.html`** – the estimator. Open it in a browser (no server or network needed). Set the supply voltage, CS mode,
-  steps, channels, antenna paths, TX power, timings, ranging rate and ACL settings; it shows the predicted current
+  steps, channels, antenna paths, TX power, timings, procedure interval and ACL settings; it shows the predicted current
   waveform, average current, power, energy per procedure and a breakdown. The measurements panel compares the
   model with every measured point and overlays the measured current trace for the selected point. A timing panel compares
   the modelled radio events (TX, RX, switching, ACL result transfer) with Logic-analyzer captures of the radio of both devices.
@@ -30,10 +30,12 @@ Sounding (CS), plus the measurements it was calibrated against.
 * Measurements on two nRF54L15 DKs with a Joulescope JS220 as series ammeter (supply set through the DK's nPM1300), 1.8–3.3 V,
   2026-11-18/19, using the SoftDevice Controller channel sounding in nRF Connect SDK v3.4.1; radio timing from a Saleae Logic Pro 8
   on the MPSL debug pins (3.0 V).
-* A per-category calibration fitted to those measurements (average error about 2.5 % on the measured points with the Online Power Profiler currents, 2.4 % with the Joulescope-measured currents; 4.4 % and 3.9 % without the calibration; it
+* A per-category calibration fitted to those measurements (average error about 2.4 % on the measured points with the Online Power Profiler currents, 2.3 % with the Joulescope-measured currents; 4.7 % and 7.7 % without the calibration; it
   says nothing about other boards, firmware or environments).
 
 The measurement firmware and the scripts that produced the data are not part of this repository.
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each update of the page.
 
 ## License
 
