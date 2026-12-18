@@ -2,6 +2,23 @@
 
 Changes to the estimator page (`index.html`), the model behind it and its calibration.
 
+## 2026-12-18
+
+### Page
+
+- The page is no longer password protected.
+- The warning banner is now an orange disclaimer: the tool is unofficial, the model was made with AI assistance and checked by Nordic employees against measurements and timing sweeps on real hardware, and you should confirm your configuration with official sources and your own measurements.
+
+### CS step timing
+
+- The T_RD inside a step, between the TX and RX halves, now draws RX current: the radio stays on there. Only the T_RD at the end of a step draws the turn-around current.
+- The calibration is refitted for this. The average error on the measured points is 2.5 % with the Online Power Profiler currents and 2.3 % with the Joulescope-measured currents (5.0 % and 8.3 % without the calibration).
+
+### Plot colours
+
+- New "Plot theme" button with four themes: Nordic (the default, Nordic brand colours: TX parts in blue, RX parts in orange), Classic (the previous colours), Soft and High contrast.
+- Right-click a bar in either chart, or a legend colour, to change that colour from a colour chart. Your colours are saved in the browser; "Reset colours" goes back to the theme.
+
 ## 2026-12-17
 
 ### CS step timing

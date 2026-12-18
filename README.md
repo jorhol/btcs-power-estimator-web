@@ -1,16 +1,12 @@
-> # ⚠️ WARNING: NOT OFFICIAL NORDIC SEMICONDUCTOR DATA
+> # ⚠️ Disclaimer
 >
-> The model, calibration and measurements here are **AI-generated or AI-based** and have **not been reviewed,
-> verified or endorsed by Nordic Semiconductor**.
+> This is an **unofficial tool** to evaluate power consumption for a given set of Bluetooth Channel Sounding configuration parameters.
 >
-> They were produced with AI assistance (Claude) from the public Online Power Profiler and Joulescope JS220 / Logic
-> captures on one nRF54L15 DK pair. Results are **rough estimates only and may be wrong**. Do not use them as specifications or for
-> design decisions without verifying against official Nordic documentation and your own measurements.
+> The model was generated with AI assistance. Nordic employees have verified its timing and power on a best-effort basis and compared
+> them with power measurements and timing sweeps on real hardware. **Errors or inaccurate numbers may still exist.** Always check your own
+> configuration against official Nordic sources and your own power measurements.
 
 # nRF54L15 Channel Sounding power estimator (unofficial)
-
-**Access:** `index.html` is encrypted and asks for a password, so the page is not shown to visitors who come across it by chance. The password only protects the page itself:
-the files in this repository (`data/measurements.csv`, the READMEs) remain readable, and a password check in the browser is not strong access control.
 
 An interactive, single-file web page that estimates the average current of an nRF54L15 running Bluetooth Channel
 Sounding (CS), plus the measurements it was calibrated against.
@@ -30,7 +26,7 @@ Sounding (CS), plus the measurements it was calibrated against.
 * Measurements on two nRF54L15 DKs with a Joulescope JS220 as series ammeter (supply set through the DK's nPM1300), 1.8–3.3 V,
   2026-11-18/19, using the SoftDevice Controller channel sounding in nRF Connect SDK v3.4.1; radio timing from a Saleae Logic Pro 8
   on the MPSL debug pins (3.0 V).
-* A per-category calibration fitted to those measurements (average error about 2.4 % on the measured points with the Online Power Profiler currents, 2.3 % with the Joulescope-measured currents; 4.7 % and 7.7 % without the calibration; it
+* A per-category calibration fitted to those measurements (average error about 2.5 % on the measured points with the Online Power Profiler currents, 2.3 % with the Joulescope-measured currents; 5.0 % and 8.3 % without the calibration; it
   says nothing about other boards, firmware or environments).
 
 The measurement firmware and the scripts that produced the data are not part of this repository.
